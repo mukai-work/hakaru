@@ -1,0 +1,100 @@
+/*
+ * ムカイクリエイトスタジオ 製品ページ共通の見た目（mukai.works と同じ値）
+ * 正本: D:\claude-code\design\product-template\brand.css
+ * 各製品は src/brand.css にこのファイルを写して読み込む（値を製品側で書き換えない）。
+ * 元の値: D:\claude-code\portfolio\src\app\globals.css の @theme
+ */
+:root {
+  /* 地と文字 */
+  --paper: #ffffff;
+  --surface: #f7f6f3;   /* 一段沈めた面（表の見出し・入力欄の周り） */
+  --ink: #1f2421;       /* 本文（墨） */
+  --ink-2: #4f5651;     /* 補足 */
+  --ink-3: #6e746f;     /* さらに弱い注記 */
+  --line: #e4e6e3;      /* 罫線 */
+  --line-strong: #cdd1cd;
+
+  /* 色は深緑ひと色。ボタンとリンクだけに使う（面を塗らない） */
+  --green: #2f5d50;
+  --green-deep: #1f3f36;
+  --green-soft: #eef3f0;
+
+  /* 結果の意味を表す色（製品の機能に必要なときだけ。飾りに使わない） */
+  --hit: #a3291f;  --hit-bg: #fbeceb;     /* 当たる・危ない */
+  --warn: #7a5200; --warn-bg: #fbf3e2;    /* 確認が要る */
+  --ok: #2f5d50;   --ok-bg: #eef3f0;      /* 問題なし */
+
+  --radius: 4px;
+  --wrap: 1120px;
+
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  font-feature-settings: 'palt';
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.8;
+  font-size: 15px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--green); text-underline-offset: 3px; }
+a:hover { color: var(--green-deep); }
+h1, h2, h3 { line-height: 1.45; margin: 0; font-weight: 700; text-wrap: balance; }
+p { text-wrap: pretty; }
+code, .mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+
+button {
+  font: inherit; cursor: pointer; color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--paper); padding: 7px 14px;
+}
+button:hover { border-color: var(--ink-3); }
+button.primary { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+button.primary:hover { background: var(--green-deep); border-color: var(--green-deep); }
+button.ghost { border-color: transparent; background: transparent; color: var(--ink-2); }
+:is(button, a, input, textarea, select):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+input, textarea, select {
+  font: inherit; color: inherit; width: 100%;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 7px 10px; background: var(--paper);
+}
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--ink-2); font-weight: 700; background: var(--surface); }
+
+/* 外枠（全製品共通）: 屋号の帯 → 製品名 → 本文 → フッター */
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.studio-bar { border-bottom: 1px solid var(--line); font-size: 13px; }
+.studio-bar .wrap { display: flex; align-items: center; gap: 16px; height: 44px; }
+.studio-bar .studio { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.studio-bar .studio img { width: 22px; height: 22px; }
+.studio-bar nav { margin-left: auto; display: flex; gap: 18px; }
+.studio-bar nav a { color: var(--ink-2); text-decoration: none; }
+.studio-bar nav a:hover { color: var(--ink); text-decoration: underline; }
+.studio-foot { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 28px; font-size: 13px; color: var(--ink-2); }
+.studio-foot .wrap > p { margin: 4px 0; }
+.studio-foot .studio-line { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.studio-foot a { color: var(--ink-2); }
+
+/* 部品 */
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+.badge {
+  display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 2px;
+  border: 1px solid currentColor; white-space: nowrap; line-height: 1.6;
+}
+.badge.applies { color: var(--hit); background: var(--hit-bg); }
+.badge.check { color: var(--warn); background: var(--warn-bg); }
+.badge.below { color: var(--ink-3); background: var(--surface); }
+.badge.info { color: var(--green); background: var(--green-soft); }
+.note { background: var(--warn-bg); border-left: 3px solid var(--warn); padding: 8px 12px; font-size: 14px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (max-width: 640px) { .studio-bar nav { display: none; } }
+@media print {
+  :root { background: #fff; }
+  .no-print, .studio-bar, .studio-foot { display: none !important; }
+}
